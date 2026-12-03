@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TargetPro · Instagram va Facebook target</title>
+<meta name="description" content="Instagram va Facebook reklamasini mijoz olib keladigan qilib sozlayman. Meta Pixel, Conversions API, har haftalik hisobot. Bepul audit uchun ariza qoldiring.">
+<meta property="og:title" content="TargetPro · reklama emas, mijoz olib keladigan target">
+<meta property="og:description" content="Bepul audit: reklamangiz qayerda pul yo‘qotayotganini ko‘rsataman.">
+<link rel="preconnect" href="https://connect.facebook.net">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{background:var(--blued);color:#fff;padding-bottom:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px 40px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,60px)}
+.hero .lead{color:#dfe4ff;margin-top:18px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 22px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;border-top:1px solid rgba(255,255,255,.3);padding:18px 0 clamp(28px,4vw,48px)}
+.facts b{display:block;font-size:clamp(20px,2.4vw,26px);font-weight:900;letter-spacing:-.02em}
+.facts span{font-size:14px;color:#dfe4ff}
+.fig{position:relative;min-height:420px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:26px}
+.pains div{background:var(--pale);border-radius:18px;padding:20px 22px;position:relative;padding-left:58px}
+.pains div::before{content:"";position:absolute;left:22px;top:24px;width:20px;height:20px;border-radius:50%;background:var(--coral);box-shadow:inset 0 0 0 6px var(--pale)}
+.pains b{display:block;margin-bottom:4px}
+.pains span{color:var(--mut);font-size:16px}
+.agit{background:var(--dark);color:#eef0ff}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.agit .lead{color:#b8bee6}
+.leak{background:#151a3d;border-radius:22px;padding:24px}
+.leak h3{margin-bottom:16px;font-size:17px;color:#b8bee6;font-weight:700}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.bar{height:22px;border-radius:6px;background:#2a3170;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--coral)}
+.bar i.g{background:#4f6bff}
+.row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.me{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px;align-items:start}
+.avatar{aspect-ratio:4/5;border-radius:26px;background:var(--blued);position:relative;overflow:hidden;display:grid;place-items:end center}
+.avatar svg{width:100%;height:100%}
+.avatar small{position:absolute;left:14px;bottom:12px;background:#fff;color:#0b0f2a;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.steps{list-style:none;padding:0;margin:22px 0 0;counter-reset:s;display:grid;gap:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);font-size:30px;font-weight:900;color:var(--blue);line-height:1}
+.steps b{display:block}
+.steps span{color:var(--mut);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{font-size:14px;background:var(--pale);border-radius:999px;padding:5px 12px;font-weight:600}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:24px}
+.case{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card)}
+.case .k{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.case .k b{display:block;font-size:24px;font-weight:900;color:var(--blue)}
+.case .k span{font-size:13px;color:var(--mut)}
+.offer{background:var(--pale)}
+.ogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.pack{background:var(--card);border:2px solid var(--blue);border-radius:24px;padding:26px}
+.pack ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.pack li{padding-left:30px;position:relative}
+.pack li::before{content:"";position:absolute;left:3px;top:7px;width:13px;height:7px;border-left:3px solid var(--blue);border-bottom:3px solid var(--blue);transform:rotate(-45deg)}
+.pack li.gift::before{border-color:var(--coral)}
+.pr{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.pr b{font-size:clamp(26px,3vw,34px);font-weight:900;white-space:nowrap}
+.pr s{color:var(--mut);white-space:nowrap}
+.guar{display:flex;gap:14px;align-items:center;margin-top:18px;font-size:16px}
+.guar svg{flex:none}
+.formbox{background:var(--blued);color:#fff}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.formbox .lead{color:#dfe4ff}
+form{background:#fff;color:#0b0f2a;border-radius:24px;padding:clamp(20px,3vw,30px);display:grid;gap:14px;box-shadow:0 18px 0 -8px rgba(0,0,0,.18)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input{font:16px system-ui,sans-serif;min-height:50px;padding:0 14px;border:2px solid #cfd5f2;border-radius:12px;background:#fff;color:#0b0f2a;width:100%}
+input[aria-invalid=true]{border-color:#e0321a;background:#fff6f4}
+.ph{display:flex;align-items:stretch;border:2px solid #cfd5f2;border-radius:12px;overflow:hidden}
+.ph span{display:grid;place-items:center;padding:0 12px;background:#eef1ff;font-weight:700;white-space:nowrap}
+.ph input{border:0;border-radius:0}
+.ph:has(input[aria-invalid=true]){border-color:#e0321a}
+.err{color:#c32610;font-size:13px;font-weight:600;min-height:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ferr{display:none;background:#ffe9e4;color:#7a1c0a;border-radius:12px;padding:12px 14px;font-size:15px}
+.priv{font-size:13px;color:#4a5072;margin:0}
+.faq{max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:800;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;font-weight:900;color:var(--blue);line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut)}
+@keyframes pulse{0%{r:6;opacity:.9}100%{r:28;opacity:0}}
+.pulse{animation:pulse 2.4s ease-out infinite}
+@media(max-width:900px){.hgrid,.agrid,.me,.ogrid,.fgrid{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}.avatar{max-width:360px}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.fig{min-height:290px}.row{grid-template-columns:minmax(0,1fr) auto}.row .bar{grid-column:1/-1;order:3}}
+</style>
+<script src="config.js"></script>
+<script src="pixel.js" async></script>
+</head>
+<body>
+
+<nav aria-label="Asosiy menyu"><div class="wrap">
+  <a class="logo" href="#top">Target<b>Pro</b></a>
+  <div class="links"><a href="#muammo">Muammo</a><a href="#men">Men haqimda</a><a href="#taklif">Taklif</a><a href="#savollar">Savollar</a></div>
+  <a class="btn c" href="#ariza">Bepul audit</a>
+</div></nav>
+
+<!-- P: PROBLEM (sarlavha muammo bilan boshlanadi) -->
+<header class="band hero" id="top"><div class="wrap">
+  <div class="hgrid">
+    <div>
+      <h1>Reklamaga pul ketyapti, lekin mijoz kelmayaptimi?</h1>
+      <p class="lead">Instagram va Facebook’da targetni “layk” uchun emas, ariza va sotuv uchun sozlayman. Avval bepul audit qilib, reklamangiz qayerda pul yo‘qotayotganini ko‘rsataman.</p>
+      <div class="cta"><a class="btn c" href="#ariza">Bepul audit olish</a><a class="btn w" href="#men">Qanday ishlayman</a></div>
+    </div>
+    <div class="fig" role="img" aria-label="Nishon halqalari: katta auditoriyadan sotib oladigan mijozlar ajratib olinadi"><svg id="hsvg"></svg></div>
+  </div>
+  <div class="facts">
+    <div><b>Meta Pixel + CAPI</b><span>har bir ariza va sotuv o‘lchanadi</span></div>
+    <div><b>Har hafta</b><span>raqamlar bilan hisobot</span></div>
+    <div><b>Telegram</b><span>arizalar darhol sizga tushadi</span></div>
+    <div><b>AI yordamida</b><span>tezroq test, ko‘proq kreativ</span></div>
+  </div>
+</div></header>
+
+<section class="band" id="muammo"><div class="wrap">
+  <h2>Tanish holatmi?</h2>
+  <p class="lead">Ko‘pchilik tadbirkorlar reklamadan voz kechishadi, chunki target “ishlamaydi” deb o‘ylashadi. Aslida xato sozlashda.</p>
+  <div class="pains">
+    <div><b>“Reklama qilish” tugmasini bosasiz</b><span>Ko‘rishlar va layklar ko‘p, lekin Direct’ga yozganlar sanoqli, sotuv esa yo‘q.</span></div>
+    <div><b>“Narxi qancha?” deb yozib, yo‘qolishadi</b><span>Arizalar keladi, lekin ularning ko‘pi tasodifiy odamlar, sotib olishga tayyor emas.</span></div>
+    <div><b>Qaysi reklama ishlayotganini bilmaysiz</b><span>Pixel o‘rnatilmagan, sotuvlar o‘lchanmaydi. Byudjet taxmin bilan sarflanadi.</span></div>
+    <div><b>Targetologdan hisobot o‘rniga bahona</b><span>Pul to‘langan, lekin nima qilingani va natija qanday ekani noma’lum.</span></div>
+  </div>
+</div></section>
+
+<!-- A: AGITATION -->
+<section class="band agit"><div class="wrap agrid">
+  <div>
+    <h2>Har oy shunday davom etsa, nima bo‘ladi?</h2>
+    <p class="lead">Kuniga 100 000 so‘mlik reklama oyiga 3 million so‘m degani. Agar u noto‘g‘ri odamlarga ko‘rsatilsa, bu pul har oy qaytmasdan ketaveradi.</p>
+    <p class="lead">Shu vaqtda raqobatchingiz to‘g‘ri sozlangan reklama bilan aynan siz izlayotgan mijozlarni olib ketyapti. Meta esa sizning hisobingizdan “kim sotib olmaydi”ni o‘rganib boradi, chunki unga kim sotib olganini hech kim aytmayapti.</p>
+  </div>
+  <div class="leak" aria-label="Oylik byudjet misoli">
+    <h3>Oyiga 3 000 000 so‘m byudjet: pul qayerga ketadi (misol)</h3>
+    <div class="row"><span>Noto‘g‘ri auditoriya</span><div class="bar"><i style="width:45%"></i></div><b>1 350 000</b></div>
+    <div class="row"><span>Kuchsiz kreativ</span><div class="bar"><i style="width:25%"></i></div><b>750 000</b></div>
+    <div class="row"><span>Javobsiz arizalar</span><div class="bar"><i style="width:15%"></i></div><b>450 000</b></div>
+    <div class="row"><span>Mijoz olib kelgan qism</span><div class="bar"><i class="g" style="width:15%"></i></div><b>450 000</b></div>
+    <p class="note" style="color:#8b92c4;margin:14px 0 0">Bu taxminiy misol, real taqsimot har bir biznesda boshqacha. Aniq rasmni bepul auditda ko‘rsataman.</p>
+  </div>
+</div></section>
+
+<!-- S: SOLUTION (shaxsiy portfolio) -->
+<section class="band" id="men"><div class="wrap me">
+  <div class="avatar" aria-label="Targetolog surati uchun joy">
+    <svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="150" cy="150" r="120" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+      <circle cx="150" cy="150" r="80" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="5 7"/>
+      <circle cx="150" cy="150" r="40" fill="#ff5a3c" fill-opacity=".3" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+      <circle cx="150" cy="170" r="52" fill="#ffd9cc"/>
+      <path d="M95 160c0-45 25-70 55-70s57 22 57 68c-10-20-30-30-57-30s-45 12-55 32z" fill="#0b0f2a"/>
+      <path d="M40 375c8-80 52-128 110-128s102 48 110 128z" fill="#ff5a3c"/>
+      <path d="M118 252l32 40 32-40" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+    </svg>
+    <small>Surat shu yerga qo‘yiladi</small>
+  </div>
+  <div>
+    <h2>Men Iroda, TargetPro asoschisi va targetologman</h2>
+    <p class="lead">Mening vazifam reklamani chiroyli qilish emas, sizga ariza va sotuv olib kelish. Shuning uchun har bir loyihani sotuvni o‘lchashdan boshlayman: Meta Pixel va Conversions API orqali Meta kim sotib olganini biladi va reklamani aynan shunday odamlarga ko‘rsatadi.</p>
+    <ol class="steps">
+      <li><div><b>Bepul audit</b><span>Akkauntingiz, sahifangiz va hozirgi reklamalaringizni tahlil qilib, pul qayerda yo‘qolayotganini ko‘rsataman.</span></div></li>
+      <li><div><b>Strategiya</b><span>Mijoz portreti, taklif, auditoriyalar va byudjet rejasi. Hammasi yozma ko‘rinishda.</span></div></li>
+      <li><div><b>Texnik sozlash</b><span>Business Manager, Meta Pixel, Conversions API, ariza formasi va Telegram botga lead tushishi.</span></div></li>
+      <li><div><b>Ishga tushirish va test</b><span>Bir nechta auditoriya va kreativlar sinovdan o‘tkaziladi, AI yordamida matn va g‘oyalar tez tayyorlanadi.</span></div></li>
+      <li><div><b>Optimallashtirish va hisobot</b><span>Ishlamaydiganini o‘chiraman, ishlayotganini kuchaytiraman. Har hafta lid narxi va sotuvlar bo‘yicha hisobot.</span></div></li>
+    </ol>
+    <div class="tags"><span>Ta’lim markazlari</span><span>Go‘zallik salonlari</span><span>Onlayn do‘konlar</span><span>Klinikalar</span><span>Xizmat ko‘rsatish</span><span>Ko‘chmas mulk</span></div>
+  </div>
+</div>
+<div class="wrap" id="keyslar" hidden>
+  <h2 style="margin-top:56px">Natijalar</h2>
+  <div class="cases" id="cases"></div>
+</div>
+</section>
+
+<!-- O: OFFER -->
+<section class="band offer" id="taklif"><div class="wrap ogrid">
+  <div>
+    <h2>Taklif: target “kalit topshirish” asosida</h2>
+    <p class="lead">Siz biznesingiz bilan shug‘ullanasiz, reklama va arizalar oqimi menda. Boshlash uchun hech narsa to‘lamaysiz: avval bepul audit, keyin qaror o‘zingizda.</p>
+    <div class="guar">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="#2340ff" stroke-width="4"/><path d="M13 23l6 6 12-13" fill="none" stroke="#ff5a3c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>Auditdan keyin hamkorlik qilmasangiz ham, tavsiyalar sizda qoladi.</div>
+    </div>
+  </div>
+  <div class="pack">
+    <h3>Oylik target xizmati</h3>
+    <ul>
+      <li>Strategiya va auditoriyalar tahlili</li>
+      <li>Meta Pixel va Conversions API sozlash</li>
+      <li>Reklama matnlari va kreativ g‘oyalar (AI yordamida)</li>
+      <li>Kunlik nazorat va optimallashtirish</li>
+      <li>Arizalar Telegram botga darhol tushadi</li>
+      <li>Har haftalik hisobot: lid narxi, sifatli lidlar, sotuvlar</li>
+      <li class="gift"><b>Sovg‘a:</b> bepul audit va strategiya sessiyasi</li>
+    </ul>
+    <div class="pr"><b>2 500 000 so‘m / oy</b><s>3 500 000</s></div>
+    <p class="note" style="margin:6px 0 16px">Reklama byudjeti alohida, to‘g‘ridan-to‘g‘ri Meta’ga to‘lanadi.</p>
+    <a class="btn c" href="#ariza" style="width:100%">Bepul auditga yozilish</a>
+  </div>
+</div></section>
+
+<section class="band formbox" id="ariza"><div class="wrap fgrid">
+  <div>
+    <h2>Bepul auditga ariza qoldiring</h2>
+    <p class="lead">To‘rtta maydonni to‘ldiring. Ma’lumotlaringiz menga to‘g‘ridan-to‘g‘ri keladi, 24 soat ichida o‘zim bog‘lanaman.</p>
+  </div>
+  <form id="frm" novalidate>
+    <div class="two">
+      <label for="f-first">Ism<input id="f-first" name="firstName" autocomplete="given-name" placeholder="Dilnoza" required aria-describedby="e-first"><span class="err" id="e-first"></span></label>
+      <label for="f-last">Familiya<input id="f-last" name="lastName" autocomplete="family-name" placeholder="Karimova" required aria-describedby="e-last"><span class="err" id="e-last"></span></label>
+    </div>
+    <label for="f-phone">Telefon raqam
+      <div class="ph"><span>+998</span><input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67" required aria-describedby="e-phone"></div>
+      <span class="err" id="e-phone"></span></label>
+    <label for="f-addr">Manzil (shahar, tuman)<input id="f-addr" name="address" autocomplete="address-level2" placeholder="Toshkent, Chilonzor" list="cities" required aria-describedby="e-addr"><span class="err" id="e-addr"></span></label>
+    <datalist id="cities"><option>Toshkent</option><option>Samarqand</option><option>Buxoro</option><option>Andijon</option><option>Farg‘ona</option><option>Namangan</option><option>Qarshi</option><option>Nukus</option><option>Urganch</option><option>Navoiy</option><option>Jizzax</option><option>Termiz</option><option>Guliston</option></datalist>
+    <div class="hp" aria-hidden="true"><label>Sayt<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button class="btn c" type="submit" id="send">Arizani yuborish</button>
+    <div class="ferr" id="ferr" role="alert"></div>
+    <p class="priv">Tugmani bosish orqali ma’lumotlaringiz siz bilan bog‘lanish va reklama samaradorligini o‘lchash uchun ishlatilishiga rozilik bildirasiz.</p>
+  </form>
+</div></section>
+
+<section class="band" id="savollar"><div class="wrap faq">
+  <h2>Ko‘p beriladigan savollar</h2>
+  <details><summary>Audit haqiqatan bepulmi?</summary><p>Ha. Audit uchun hech narsa to‘lamaysiz va hamkorlik qilishga majbur emassiz.</p></details>
+  <details><summary>Reklama uchun qancha byudjet kerak?</summary><p>Ko‘pchilik bizneslar uchun kuniga 50 000–150 000 so‘mdan boshlash mumkin. Aniq miqdorni auditdan keyin nisha va maqsadingizga qarab aytaman.</p></details>
+  <details><summary>Natija qachon ko‘rinadi?</summary><p>Birinchi arizalar odatda reklama ishga tushgan dastlabki kunlardayoq keladi. Barqaror lid narxiga erishish uchun 2–4 hafta test va optimallashtirish kerak bo‘ladi.</p></details>
+  <details><summary>Meta Pixel va Conversions API nima beradi?</summary><p>Ular Meta’ga kim ariza qoldirgani va kim sotib olganini xabar qiladi. Shunda Meta reklamani tasodifiy odamlarga emas, sotib olishga moyil odamlarga ko‘rsatadi va lid narxi pasayadi.</p></details>
+  <details><summary>Shartnoma tuzasizmi?</summary><p>Ha, ish hajmi, muddat va hisobot tartibi shartnomada yoziladi.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <span><b>TargetPro</b> · Instagram va Facebook uchun target xizmati</span>
+  <span id="tglink"></span>
+</div></footer>
+
+<script>
+{
+const TP=window.TP||{};
+const $=id=>document.getElementById(id);
+const tgUrl="https://t.me/"+(TP.telegram||"");
+const tl=$("tglink");const a=document.createElement("a");a.href=tgUrl;a.textContent="Telegram: @"+(TP.telegram||"");tl.appendChild(a);
+
+// Keyslar: real natijalar config.js dagi TP.cases ga qo‘shilganda ko‘rinadi
+const cases=Array.isArray(TP.cases)?TP.cases:[];
+if(cases.length){$("keyslar").hidden=false;$("cases").replaceChildren(...cases.map(c=>{const d=document.createElement("div");d.className="case";const h=document.createElement("h3");h.textContent=c.title||"";const p=document.createElement("p");p.className="note";p.textContent=c.text||"";const k=document.createElement("div");k.className="k";(c.kpi||[]).forEach(x=>{const e=document.createElement("div");const b=document.createElement("b");b.textContent=x[0];const s=document.createElement("span");s.textContent=x[1];e.append(b,s);k.appendChild(e)});d.append(h,p,k);return d}))}
+
+// UTM va fbclid ni saqlab qo‘yamiz (Meta fbc uchun)
+const qs=new URLSearchParams(location.search);
+try{if(qs.get("fbclid"))sessionStorage.setItem("fbclid",qs.get("fbclid"));const u=["utm_source","utm_campaign","utm_content"].map(k=>qs.get(k)).filter(Boolean).join(" / ");if(u)sessionStorage.setItem("utm",u)}catch(e){}
+const ss=k=>{try{return sessionStorage.getItem(k)||""}catch(e){return""}};
+const cookie=n=>(document.cookie.match("(?:^|; )"+n+"=([^;]*)")||[])[1]||"";
+
+// Telefon: faqat raqamlar, 90 123 45 67 ko‘rinishida
+const ph=$("f-phone");
+ph.addEventListener("input",()=>{let d=ph.value.replace(/\D/g,"");if(d.startsWith("998")&&d.length>9)d=d.slice(3);d=d.slice(0,9);ph.value=[d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7,9)].filter(Boolean).join(" ")});
+
+const rules={
+  "f-first":[v=>v.trim().length>=2,"Ismingizni kiriting"],
+  "f-last":[v=>v.trim().length>=2,"Familiyangizni kiriting"],
+  "f-phone":[v=>v.replace(/\D/g,"").length===9,"Raqamni to‘liq kiriting: 9 ta raqam"],
+  "f-addr":[v=>v.trim().length>=3,"Shahar yoki tumanni kiriting"]};
+const ids={"f-first":"e-first","f-last":"e-last","f-phone":"e-phone","f-addr":"e-addr"};
+const check=id=>{const el=$(id),[fn,msg]=rules[id],ok=fn(el.value);el.setAttribute("aria-invalid",ok?"false":"true");$(ids[id]).textContent=ok?"":msg;return ok};
+Object.keys(rules).forEach(id=>$(id).addEventListener("blur",()=>{if($(id).value)check(id)}));
+
+$("frm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const bad=Object.keys(rules).filter(id=>!check(id));
+  if(bad.length){$(bad[0]).focus();return}
+  const btn=$("send"),fe=$("ferr");btn.disabled=true;btn.textContent="Yuborilmoqda…";fe.style.display="none";
+  const eventId="lead-"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  const body={firstName:$("f-first").value,lastName:$("f-last").value,phone:$("f-phone").value,address:$("f-addr").value,
+    website:e.target.website.value,eventId,fbp:cookie("_fbp"),fbc:cookie("_fbc"),fbclid:ss("fbclid"),utm:ss("utm"),pageUrl:location.href};
+  // Brauzer Pixel'i va server CAPI bir xil eventID bilan: Meta bitta Lead deb hisoblaydi
+  try{fbq("track","Lead",{content_name:"Target xizmati"},{eventID:eventId})}catch(_){}
+  let ok=!!TP.demo;
+  if(!TP.demo){
+    try{
+      const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),8000);
+      const r=await fetch("/api/lead",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body),signal:ctl.signal,keepalive:true});
+      clearTimeout(t);ok=r.ok;
+    }catch(_){ok=false}
+  }
+  if(ok){try{sessionStorage.setItem("tp_name",body.firstName.trim())}catch(_){}location.href=TP.xPage||"/targetpro-x";return}
+  btn.disabled=false;btn.textContent="Arizani yuborish";
+  fe.replaceChildren("Ariza yuborilmadi. Iltimos, qayta urinib ko‘ring yoki to‘g‘ridan-to‘g‘ri yozing: ");
+  const l=document.createElement("a");l.href=tgUrl;l.textContent="Telegram @"+(TP.telegram||"");fe.appendChild(l);fe.style.display="block";
+});
+
+// Bosh rasm: nishon halqalari va auditoriya
+const s=$("hsvg");
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const cx=W*.44,cy=H*.5,R=Math.min(W*.42,H*.46);let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  let o="";
+  [1,.72,.46,.22].forEach((k,i)=>{o+=`<circle cx="${cx}" cy="${cy}" r="${R*k}" fill="${i==3?"#ff5a3c":"none"}" fill-opacity="${i==3?.25:0}" stroke="#fff" stroke-opacity="${.25+i*.18}" stroke-width="${i==3?3:1.5}" ${i==1?'stroke-dasharray="4 6"':""}/>`});
+  for(let i=0;i<140;i++){const an=rnd()*Math.PI*2,d=Math.sqrt(rnd())*R*1.05,x=cx+Math.cos(an)*d,y=cy+Math.sin(an)*d,hit=d<R*.22,c=hit?"#ff5a3c":"#fff";
+    o+=`<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})" opacity="${hit?1:(.35+(1-d/R)*.4).toFixed(2)}"><circle r="${hit?4.5:3.2}" cy="-5" fill="${c}"/><path d="M${hit?-6:-4.5} 4a${hit?6:4.5} ${hit?5:4} 0 0 1 ${hit?12:9} 0z" fill="${c}"/></g>`}
+  o+=`<circle class="pulse" cx="${cx}" cy="${cy}" r="6" fill="none" stroke="#ff5a3c" stroke-width="3"/>`;
+  if(W>=330){const w=Math.min(230,W*.62),x=W-w-4,y=Math.max(6,H*.07);
+    o+=`<g transform="translate(${x},${y})"><rect x="5" y="7" width="${w}" height="64" rx="16" fill="#0b0f2a" opacity=".3"/><rect width="${w}" height="64" rx="16" fill="#fff"/><circle cx="30" cy="32" r="15" fill="#2340ff"/><path d="M23 32l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="54" y="28" font-size="14" font-weight="800" fill="#0b0f2a" font-family="system-ui,sans-serif">Yangi lead</text><text x="54" y="46" font-size="13" fill="#4a5072" font-family="system-ui,sans-serif">Telegram botga tushdi</text></g>`;
+    const y2=H-74;o+=`<g transform="translate(${Math.max(4,W*.06)},${y2})"><rect x="5" y="7" width="${w*.86}" height="56" rx="16" fill="#0b0f2a" opacity=".3"/><rect width="${w*.86}" height="56" rx="16" fill="#0b0f2a"/><circle cx="26" cy="28" r="12" fill="#ff5a3c"/><text x="46" y="34" font-size="14" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">Purchase → Meta</text></g>`}
+  s.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+}
+</script>
+</body>
+</html>

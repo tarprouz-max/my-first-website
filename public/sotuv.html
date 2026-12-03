@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Sotuvni kiritish</title>
+<link rel="stylesheet" href="style.css">
+<style>
+html,body{height:100%}
+body{display:grid;place-items:center;padding:24px 16px;background:var(--pale)}
+form{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;gap:14px}
+h1{font-size:28px}
+label{font-weight:700;display:grid;gap:6px}
+.sum{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.sum input{flex:1;border:0;font:700 22px system-ui,sans-serif;min-height:56px;padding:0 14px;background:transparent;color:var(--ink);font-variant-numeric:tabular-nums;width:100%}
+.sum span{display:grid;place-items:center;padding:0 14px;color:var(--mut);font-weight:700}
+.pre{display:flex;flex-wrap:wrap;gap:8px}
+.pre button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--pale);color:var(--ink);padding:0 14px;font:600 15px system-ui,sans-serif;cursor:pointer}
+.msg{display:none;border-radius:12px;padding:12px 14px;font-size:15px}
+.msg.ok{display:block;background:#e7fbef;color:#0d5130}
+.msg.bad{display:block;background:#ffe9e4;color:#7a1c0a}
+code{font-weight:700}
+</style>
+</head>
+<body>
+<form id="f" novalidate>
+  <h1>Mijoz sotib oldi</h1>
+  <p class="note" id="who">Lead: <code id="lid">–</code></p>
+  <label for="v">Sotuv summasi
+    <div class="sum"><input id="v" inputmode="numeric" autocomplete="off" placeholder="2 500 000" required><span>so‘m</span></div></label>
+  <div class="pre" id="pre"></div>
+  <button class="btn c" id="b" type="submit">Meta’ga yuborish</button>
+  <div class="msg" id="m" role="status"></div>
+  <p class="note">Summa Meta’ga “Purchase” hodisasi sifatida boradi. Events Manager va Ads Manager’da qaysi reklamadan kim qancha xarid qilgani ko‘rinadi.</p>
+</form>
+<script>
+{
+const $=id=>document.getElementById(id);
+const t=new URLSearchParams(location.search).get("t")||"";
+try{const p=JSON.parse(atob(t.split(".")[0].replace(/-/g,"+").replace(/_/g,"/")));$("lid").textContent=p.l||"–"}catch(e){$("lid").textContent="havola noto‘g‘ri"}
+const v=$("v");
+const fmt=d=>d.replace(/\B(?=(\d{3})+(?!\d))/g," ");
+v.addEventListener("input",()=>{v.value=fmt(v.value.replace(/\D/g,"").slice(0,12))});
+[1000000,2500000,5000000].forEach(n=>{const b=document.createElement("button");b.type="button";b.textContent=fmt(String(n));b.onclick=()=>{v.value=fmt(String(n));v.focus()};$("pre").appendChild(b)});
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();const m=$("m"),b=$("b");const value=Number(v.value.replace(/\D/g,""));
+  if(!value||value<1000){m.className="msg bad";m.textContent="Summani kiriting (kamida 1 000 so‘m).";v.focus();return}
+  b.disabled=true;b.textContent="Yuborilmoqda…";
+  try{const r=await fetch("/api/purchase",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({t,value})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok){m.className="msg ok";m.textContent="Yuborildi: "+fmt(String(value))+" so‘m. Telegram’dagi xabar ham yangilandi. Bu oynani yopishingiz mumkin.";b.textContent="Yuborildi";return}
+    m.className="msg bad";m.textContent=j.error||"Xatolik yuz berdi, qayta urinib ko‘ring.";
+  }catch(_){m.className="msg bad";m.textContent="Internet bilan aloqa yo‘q, qayta urinib ko‘ring."}
+  b.disabled=false;b.textContent="Meta’ga yuborish";
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TargetPro X</title>
+<link rel="stylesheet" href="style.css">
+<style>
+html,body{height:100%}
+body{background:var(--blued);color:#fff;display:grid;place-items:center;padding:24px 16px}
+.box{max-width:620px;width:100%;display:grid;gap:18px;justify-items:start}
+.logo{font-size:clamp(40px,8vw,72px);margin:0}
+.logo b{color:var(--coral)}
+h1{font-size:clamp(28px,4.4vw,42px)}
+.lead{color:#dfe4ff}
+.ring{position:relative;width:120px;height:120px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:42px;font-weight:900;font-variant-numeric:tabular-nums}
+.ring circle{fill:none;stroke-width:10}
+#arc{stroke:var(--coral);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.btn.c{width:auto}
+</style>
+<script src="config.js"></script>
+<script src="pixel.js" async></script>
+</head>
+<body>
+<main class="box">
+  <div class="logo">Target<b>Pro</b> X</div>
+  <h1 id="ttl">Rahmat! Arizangiz qabul qilindi</h1>
+  <p class="lead">Bepul audit uchun eng tez yo‘l: Telegram’da menga yozing. Hozir sizni shaxsiy profilimga o‘tkazaman, “Salom, audit” deb yozsangiz kifoya.</p>
+  <div class="ring" aria-live="polite"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,.25)"/><circle id="arc" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><b id="sec">10</b></div>
+  <a class="btn c" id="go" href="#">Telegram’ga hozir o‘tish</a>
+  <p class="note" style="color:#dfe4ff">Agar o‘tmasa, tugmani bosing.</p>
+</main>
+<script>
+{
+const TP=window.TP||{};
+const url="https://t.me/"+(TP.telegram||"");
+const go=document.getElementById("go");go.href=url;
+try{const n=sessionStorage.getItem("tp_name");if(n)document.getElementById("ttl").textContent="Rahmat, "+n+"! Arizangiz qabul qilindi"}catch(e){}
+const total=Math.max(1,Number(TP.redirectSeconds)||10);let left=total;
+const sec=document.getElementById("sec"),arc=document.getElementById("arc");sec.textContent=left;
+const tick=()=>{left--;sec.textContent=Math.max(0,left);arc.style.strokeDashoffset=(326.7*(1-left/total)).toFixed(1);
+  if(left<=0){clearInterval(timer);location.href=url}};
+const timer=setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
